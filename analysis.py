@@ -20,10 +20,18 @@ kmeans = KMeans(n_clusters=4, random_state=42)
 data["cluster"] = kmeans.fit_predict(X)
 
 # Plot clusters
-plt.scatter(data["annual_income"], data["spending_score"], c=data["cluster"])
+plt.figure(figsize=(8,6))
+scatter = plt.scatter(
+    data["annual_income"], 
+    data["spending_score"], 
+    c=data["cluster"], 
+    cmap="viridis"
+)
+
 plt.xlabel("Annual Income")
 plt.ylabel("Spending Score")
-plt.title("Customer Segments")
+plt.title("Customer Segmentation (K-Means)")
+plt.colorbar(scatter, label="Cluster")
 plt.show()
 
 # Cluster summary
